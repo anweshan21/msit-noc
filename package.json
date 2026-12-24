@@ -1,0 +1,21 @@
+{
+  "name": "msit-noc-portal",
+  "version": "1.0.0",
+  "description": "Fully digital NOC application and signing portal for Meghnad Saha Institute of Technology - students apply, the Principal signs digitally, students download the signed PDF.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "noc",
+    "msit",
+    "digital-signature",
+    "pwa",
+    "college-portal"
+  ],
+  "license": "MIT"
+}

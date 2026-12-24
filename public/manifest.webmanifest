@@ -1,0 +1,18 @@
+{
+  "name": "MSIT Digital NOC Portal",
+  "short_name": "MSIT NOC",
+  "description": "Apply for and issue No Objection Certificates digitally at Meghnad Saha Institute of Technology.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF5E6",
+  "theme_color": "#14509E",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

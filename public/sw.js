@@ -1,5 +1,5 @@
 /* MSIT Digital NOC Portal - service worker (offline shell + fast static assets) */
-const CACHE = 'msit-noc-v1';
+const CACHE = 'msit-noc-v2';
 const SHELL = [
   '/',
   '/styles.css',

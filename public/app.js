@@ -79,6 +79,46 @@ function friendlyName(u) {
   return u.name.split(/\s+/)[0] || u.name;
 }
 
+/* ---------------- motion helpers ---------------- */
+
+const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Count-up animation for dashboard stat numbers. */
+function animateCounters(root) {
+  if (prefersReduced()) return;
+  $$('.stat strong', root || document).forEach((el) => {
+    const target = Number(el.textContent);
+    if (!target || isNaN(target)) return;
+    const t0 = performance.now();
+    const dur = 750;
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(tick);
+  });
+}
+
+/** Fade sections/cards in as they scroll into view (landing page). */
+function setupReveal() {
+  const els = $$('[data-reveal]');
+  if (!('IntersectionObserver' in window) || prefersReduced()) {
+    els.forEach((el) => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach((el) => io.observe(el));
+}
+
 /* ---------------- state ---------------- */
 
 let ME = null;
@@ -177,6 +217,7 @@ async function router() {
 function setView(html, wire) {
   view().innerHTML = html;
   window.scrollTo({ top: 0, behavior: 'auto' });
+  animateCounters(view());
   if (wire) wire();
 }
 
@@ -970,6 +1011,15 @@ $('#installBtn').addEventListener('click', async () => {
 /* ---------------- boot ---------------- */
 
 async function boot() {
+  document.documentElement.classList.add('js');
+  setupReveal();
+
+  // soft shadow on the header once the page scrolls
+  const headerEl = document.querySelector('.site-header');
+  window.addEventListener('scroll',
+    () => headerEl.classList.toggle('scrolled', window.scrollY > 10),
+    { passive: true });
+
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
